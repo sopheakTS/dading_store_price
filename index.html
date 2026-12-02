@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0c1439">
+    <!-- Favicon & App Icon -->
+    <link rel="icon" type="image/webp" href="https://i.ibb.co/sJ6nYB5s/DADING-LOGO.webp">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/sJ6nYB5s/DADING-LOGO.webp">
     <link rel="manifest" href="./manifest.json">
     <title>DADING STORE</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -22,8 +25,8 @@
             
             <!-- Logo & Brand -->
             <div class="flex items-center gap-3 cursor-pointer shrink-0 order-1" onclick="showHome()">
-                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-inner">
-                    <span class="text-[#0c1439] font-black text-2xl tracking-tighter">DS</span>
+                <div class="w-12 h-12 bg-white rounded-full overflow-hidden p-1 flex items-center justify-center shadow-inner border-2 border-white/20 shrink-0">
+                    <img src="https://i.ibb.co/sJ6nYB5s/DADING-LOGO.webp" alt="DADING CAMBODIA Logo" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='https://placehold.co/100x100/ffffff/0c1439?text=DS'">
                 </div>
                 <div class="flex flex-col">
                     <h1 class="text-xl md:text-2xl font-extrabold tracking-tight leading-tight">DADING CAMBODIA</h1>
@@ -228,13 +231,13 @@
         const LOCAL_STORAGE_KEY = 'dading_retail_raw_cache_v1';
         const IMAGE_CACHE_NAME = 'dading-images-v1';
 
-        // កំណត់ជួរឈរ (Columns) ពី Google Sheet
+        // កំណត់ជួរឈរ (Columns) ពី Google Sheet (ប្រើតែតម្លៃលក់រាយ)
         const COL_NAME_KM = 0; const COL_NAME_ZH = 1; const COL_CODE = 2; const COL_VARIANT = 4;
         const COL_SALE_PRICE = 5;      // ជួរ F (តម្លៃលក់រាយ)
         const COL_BRAND = 8;
         const COL_CATEGORY_KM = 9; const COL_CATEGORY_ZH = 10; 
         const COL_STOCK = 11;          // ជួរ L
-        const COL_PRICE_UPDATE = 12;   // ជួរ M
+        const COL_PRICE_UPDATE = 12;   // ជួរ M (តម្លៃថ្មី)
         const COL_NEW_STOCK = 13;      // ជួរ N
         const COL_PHOTO = 14;          // ជួរ O
         const COL_DETAILS_KM = 16;     // ជួរ Q
@@ -346,8 +349,10 @@
             btnText.classList.remove('hidden');
 
             try {
+                // ១. ទាញទិន្នន័យតារាងថ្មីបំផុតសិន
                 await fetchGoogleSheetData(true);
 
+                // ២. ប្រមូល Link រូបភាពទាំងអស់ (Posters + Brand Logos + រូបផលិតផល)
                 const urlSet = new Set([
                     ...posters,
                     ...Object.values(brandLogos)
@@ -562,6 +567,7 @@
             } catch (e) {}
         }
 
+        // ទាញទិន្នន័យចាស់ពីម៉ាស៊ីនមកបង្ហាញភ្លាមៗ (ជួយឱ្យបើកលឿន ០ វិនាទី និងប្រើ Offline បាន)
         function loadCachedDataFirst() {
             try {
                 const cachedStr = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -627,7 +633,7 @@
                 products = parseJSONData(rawData);
                 buildHomeGrids();
                 syncMissingImagesSilently();
-
+                
                 if (!hasInitialRouted) {
                     handleInitialRoute();
                 } else {
